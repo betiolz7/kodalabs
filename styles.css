@@ -400,9 +400,13 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 /* ── TEAM ── */
 .team-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 3rem var(--gutter);
 }
+/* 3 em cima, 2 embaixo (centralizados) */
+.team-grid .member { grid-column: span 2; }
+.team-grid .member:nth-child(4) { grid-column: 2 / span 2; }
+.team-grid .member:nth-child(5) { grid-column: 4 / span 2; }
 .member-photo {
   aspect-ratio: 1;
   overflow: hidden;
@@ -496,6 +500,8 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 /* ── RESPONSIVE ── */
 @media (max-width: 1024px) {
   .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .team-grid .member,
+  .team-grid .member:nth-child(n) { grid-column: auto; }
   .work-list a { grid-template-columns: 5rem minmax(0, 1fr) minmax(0, 1.4fr) 2rem; }
   .wl-stack { display: none; }
 }
